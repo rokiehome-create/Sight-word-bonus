@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17306B">
+<title>Listen &amp; Say: 100 Sight Words · Bonus Audio &amp; Flashcards</title>
+<meta name="description" content="Free bonus for Color, Trace &amp; Read: 100 Sight Words. Tap any word to hear it in a native voice, and download 100 printable flashcards.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⭐</text></svg>">
+<style>
+:root{
+  --navy:#17306B; --navy-d:#0d1f47; --yellow:#FFD93B; --red:#E63946;
+  --cream:#FFF7E0; --card:#FFFFFF; --ink:#17306B; --mute:#5b6787;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0; background:var(--cream); color:var(--ink);
+  font-family:"FredokaSite", ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  line-height:1.35;
+}
+@font-face{
+  font-family:"AndikaSW"; src:url("assets/andika-sightwords.woff") format("woff");
+  font-weight:700; font-style:normal; font-display:swap;
+}
+@font-face{
+  font-family:"FredokaSite"; src:url("assets/fredoka-reg.woff") format("woff");
+  font-weight:400; font-style:normal; font-display:swap;
+}
+@font-face{
+  font-family:"FredokaSite"; src:url("assets/fredoka-semi.woff") format("woff");
+  font-weight:600; font-style:normal; font-display:swap;
+}
+@font-face{
+  font-family:"FredokaSite"; src:url("assets/fredoka-bold.woff") format("woff");
+  font-weight:700 900; font-style:normal; font-display:swap;
+}
+.hero{background:var(--navy); color:#fff; padding:22px 16px 26px; border-bottom:6px solid var(--yellow);}
+.hero-in{max-width:760px; margin:0 auto; text-align:center;}
+.kicker{display:inline-block; font-size:11px; font-weight:800; letter-spacing:.12em;
+  background:var(--yellow); color:var(--navy); padding:4px 12px; border-radius:999px;}
+h1{margin:14px 0 4px; font-size:clamp(30px, 7.2vw, 46px); line-height:1.05; font-weight:900; letter-spacing:-.01em;}
+h1 span{display:inline-block; color:var(--yellow);}
+.sub{margin:6px 0 18px; font-size:15px; color:#cdd8f4;}
+.pdf{display:inline-flex; align-items:center; gap:12px; text-decoration:none; text-align:left;
+  background:var(--yellow); color:var(--navy); border:3px solid var(--navy-d); border-radius:16px;
+  padding:10px 18px 10px 14px; box-shadow:0 5px 0 var(--navy-d); transition:transform .08s, box-shadow .08s;}
+.pdf:active{transform:translateY(3px); box-shadow:0 2px 0 var(--navy-d);}
+.pdf-ico{font-size:26px; line-height:1; width:34px; height:34px; display:grid; place-items:center;
+  background:#fff; border:2.5px solid var(--navy); border-radius:50%; flex:0 0 auto;}
+.pdf-txt{display:flex; flex-direction:column;}
+.pdf-txt b{font-size:16px; font-weight:900; line-height:1.15;}
+.pdf-txt small{font-size:11.5px; font-weight:700; color:#3c4b78;}
+
+.wrap{max-width:760px; margin:0 auto; padding:14px 14px 28px;}
+.bar{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:4px 2px 10px;}
+.speed{display:flex; align-items:center; gap:6px; background:#fff; border:2.5px solid var(--navy);
+  border-radius:999px; padding:4px 5px 4px 12px; box-shadow:0 3px 0 var(--navy);}
+.speed-lbl{font-size:12px; font-weight:800; letter-spacing:.03em; margin-right:2px;}
+.seg-btn{font:inherit; font-weight:800; font-size:13px; border:0; background:transparent; color:var(--navy);
+  padding:6px 12px; border-radius:999px; cursor:pointer;}
+.seg-btn.on{background:var(--navy); color:#fff;}
+.bar-note{font-size:12.5px; font-weight:800; color:var(--mute); white-space:nowrap;}
+
+.tabs{display:flex; gap:8px; overflow-x:auto; padding:2px 2px 10px; scrollbar-width:none; scroll-snap-type:x proximity;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{flex:0 0 auto; display:inline-flex; align-items:center; gap:6px; scroll-snap-align:center;
+  font:inherit; font-size:13px; font-weight:800; color:var(--navy); cursor:pointer;
+  background:#fff; border:2.5px solid var(--navy); border-radius:999px; padding:7px 13px 7px 7px;
+  box-shadow:0 3px 0 var(--navy);}
+.tab .tn{display:inline-grid; place-items:center; width:22px; height:22px; border-radius:50%;
+  background:var(--cream); border:2px solid var(--navy); font-size:11.5px; line-height:1;}
+.tab.on{background:var(--navy); color:#fff;}
+.tab.on .tn{background:var(--yellow); color:var(--navy); border-color:var(--yellow);}
+.tab:active{transform:translateY(2px); box-shadow:0 1px 0 var(--navy);}
+@media (min-width:740px){ .tabs{flex-wrap:wrap; overflow:visible;} }
+
+.panel{background:var(--card); border:3px solid var(--navy); border-radius:22px; padding:16px 14px 16px;
+  box-shadow:0 6px 0 var(--navy);}
+.phead{text-align:center; margin-bottom:12px;}
+.pnum{display:inline-block; font-size:11px; font-weight:900; letter-spacing:.14em; color:#fff;
+  background:var(--red); padding:4px 12px; border-radius:999px;}
+.phead h2{margin:6px 0 2px; font-size:clamp(22px, 5.6vw, 30px); font-weight:900;}
+.phead p{margin:0; font-size:13px; color:var(--mute); font-weight:700;}
+.ptools{display:flex; justify-content:center; gap:8px; margin:0 0 12px;}
+.tool-btn{font:inherit; font-size:13px; font-weight:800; cursor:pointer; color:var(--navy);
+  background:var(--yellow); border:2.5px solid var(--navy); border-radius:999px; padding:7px 14px;
+  box-shadow:0 3px 0 var(--navy);}
+.tool-btn.ghost{background:#fff;}
+.tool-btn:active{transform:translateY(2px); box-shadow:0 1px 0 var(--navy);}
+
+.words{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px;}
+@media (min-width:520px){ .words{grid-template-columns:repeat(3, minmax(0,1fr));} }
+@media (min-width:740px){ .words{grid-template-columns:repeat(5, minmax(0,1fr));} }
+.word{position:relative; font:inherit; cursor:pointer; display:flex; align-items:center; justify-content:center;
+  min-height:72px; padding:10px 8px; background:#fff; color:var(--navy);
+  border:2.5px solid var(--navy); border-radius:16px; box-shadow:0 4px 0 var(--navy);
+  transition:transform .06s, box-shadow .06s, background-color .12s;}
+.word:active{transform:translateY(3px); box-shadow:0 1px 0 var(--navy);}
+.word .wtxt{font-family:"AndikaSW","Andika","Comic Sans MS","Trebuchet MS",sans-serif; font-weight:700;
+  font-size:clamp(26px, 7.4vw, 34px); line-height:1; letter-spacing:.01em;}
+.word .wnum{position:absolute; top:6px; left:9px; font-size:10px; font-weight:800; color:#97a1c0;}
+.word .spk{position:absolute; top:5px; right:8px; font-size:12px; opacity:.35;}
+.word.playing{background:var(--yellow); transform:scale(1.04); box-shadow:0 4px 0 var(--navy), 0 0 0 4px rgba(23,48,107,.12);}
+.word.playing .spk{opacity:1;}
+
+.foot{text-align:center; padding:6px 16px 34px; font-size:12px; color:var(--mute);}
+.foot p{margin:2px 0;}
+.foot .tiny{font-size:11px;}
+
+.toast{position:fixed; left:50%; bottom:22px; transform:translate(-50%, 20px); opacity:0; pointer-events:none;
+  background:var(--navy); color:#fff; font-size:13px; font-weight:700; padding:10px 16px; border-radius:999px;
+  transition:opacity .2s, transform .2s; max-width:88vw; text-align:center; z-index:10;}
+.toast.show{opacity:1; transform:translate(-50%, 0);}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="kicker">★ BONUS · COLOR, TRACE &amp; READ: 100 SIGHT WORDS ★</div>
+    <h1>Listen &amp; Say<br><span>100 Sight Words</span></h1>
+    <p class="sub">Tap any word to hear it in a native voice.</p>
+    <a class="pdf" href="flashcards-100-sight-words.pdf" target="_blank" rel="noopener">
+      <span class="pdf-ico" aria-hidden="true">⬇</span>
+      <span class="pdf-txt"><b>Download 100 Flashcards</b><small>Free printable PDF · 14 pages · US Letter</small></span>
+    </a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="bar">
+    <div class="speed" role="group" aria-label="Playback speed">
+      <span class="speed-lbl">Voice speed</span>
+      <button type="button" id="spdNormal" class="seg-btn on" aria-pressed="true">🐇 Normal</button>
+      <button type="button" id="spdSlow" class="seg-btn" aria-pressed="false">🐢 Slow</button>
+    </div>
+    <div class="bar-note">Island <span id="progress">1</span> / 10</div>
+  </div>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Choose an island"></nav>
+
+  <section class="panel" role="tabpanel" id="panel">
+    <div class="phead">
+      <div class="pnum" id="pnum">ISLAND 1</div>
+      <h2 id="pname">Dino Meadow</h2>
+      <p id="phook"></p>
+    </div>
+    <div class="ptools">
+      <button type="button" id="playAll" class="tool-btn">▶ Play all 10 words</button>
+      <button type="button" id="stopAll" class="tool-btn ghost" hidden>■ Stop</button>
+    </div>
+    <div class="words" id="words"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>© 2026 Rokie Home · <b>Color, Trace &amp; Read: 100 Sight Words</b></p>
+  <p class="tiny">Free bonus for book readers · works on any phone, no sign-in needed</p>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+  var ISLANDS = [{"n": 1, "name": "Dino Meadow", "hook": "Dex lands on Dino Meadow, where every sight word is a stepping stone!", "words": ["the", "and", "a", "to", "is", "you", "it", "in", "said", "for"]}, {"n": 2, "name": "Me & You Bay", "hook": "Next stop: Me & You Bay, where Dex meets new friends by the sea!", "words": ["I", "see", "me", "we", "he", "she", "be", "my", "go", "no"]}, {"n": 3, "name": "Tiny Turtle Bay", "hook": "Dex visits Tiny Turtle Bay and meets a slow, kind turtle!", "words": ["at", "on", "up", "an", "as", "by", "do", "or", "of", "if"]}, {"n": 4, "name": "Rainbow Hill", "hook": "Up, up, and away to Rainbow Hill, where colors come alive!", "words": ["can", "big", "blue", "red", "one", "two", "run", "look", "make", "like"]}, {"n": 5, "name": "Lion's Jungle", "hook": "Deep in Lion's Jungle, Dex finds a big, friendly lion and lots of word games!", "words": ["come", "here", "help", "jump", "play", "away", "down", "find", "funny", "little"]}, {"n": 6, "name": "Owl Woods", "hook": "Hoot! Owl Woods is quiet and wise — perfect for reading new words!", "words": ["are", "was", "were", "they", "them", "this", "that", "there", "these", "then"]}, {"n": 7, "name": "Giraffe Savanna", "hook": "On Giraffe Savanna, the words get taller and so does your reading!", "words": ["will", "with", "have", "from", "his", "her", "their", "what", "when", "who"]}, {"n": 8, "name": "Circus Castle", "hook": "Welcome to Circus Castle, where every word is a new show!", "words": ["all", "am", "ate", "but", "did", "eat", "get", "good", "new", "now"]}, {"n": 9, "name": "Dolphin Reef", "hook": "Dive into Dolphin Reef for 10 bright words under the sea!", "words": ["came", "into", "must", "our", "out", "please", "pretty", "ran", "ride", "saw"]}, {"n": 10, "name": "Treasure Island", "hook": "One last island to go: Treasure Island, where 100 words are waiting!", "words": ["say", "soon", "too", "under", "want", "well", "went", "white", "black", "brown"]}];
+  var SLOW_RATE = 0.55;
+
+  var tabsEl = document.getElementById('tabs');
+  var wordsEl = document.getElementById('words');
+  var playAllBtn = document.getElementById('playAll');
+  var stopAllBtn = document.getElementById('stopAll');
+  var toastEl = document.getElementById('toast');
+
+  var cur = 0, slow = false, audio = null, curBtn = null;
+  var playAllOn = false, playAllIdx = 0, timer = null, toastTimer = null;
+
+  function el(tag, cls){ var e = document.createElement(tag); if (cls) e.className = cls; return e; }
+
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2600);
+  }
+
+  function rate(){ return slow ? SLOW_RATE : 1; }
+
+  function applyRate(a){
+    var r = rate();
+    try { a.defaultPlaybackRate = r; a.playbackRate = r; } catch (e) {}
+    try { a.preservesPitch = true; } catch (e) {}
+    try { a.webkitPreservesPitch = true; } catch (e) {}
+    try { a.mozPreservesPitch = true; } catch (e) {}
+  }
+
+  function buildTabs(){
+    ISLANDS.forEach(function(isl, idx){
+      var b = el('button', 'tab' + (idx === 0 ? ' on' : ''));
+      b.type = 'button';
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+      var tn = el('span', 'tn'); tn.textContent = String(isl.n);
+      b.appendChild(tn);
+      b.appendChild(document.createTextNode(isl.name));
+      b.addEventListener('click', function(){ selectIsland(idx); });
+      tabsEl.appendChild(b);
+    });
+  }
+
+  function stopAll(){
+    playAllOn = false;
+    if (timer) { clearTimeout(timer); timer = null; }
+    if (audio) {
+      try { audio.onended = null; audio.onerror = null; audio.pause(); } catch (e) {}
+      audio = null;
+    }
+    if (curBtn) curBtn.classList.remove('playing');
+    curBtn = null;
+    playAllBtn.hidden = false;
+    stopAllBtn.hidden = true;
+  }
+
+  function selectIsland(idx){
+    stopAll();
+    cur = idx;
+    var tabs = tabsEl.children;
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].classList.toggle('on', i === idx);
+      tabs[i].setAttribute('aria-selected', i === idx ? 'true' : 'false');
+    }
+    var isl = ISLANDS[idx];
+    document.getElementById('pnum').textContent = 'ISLAND ' + isl.n;
+    document.getElementById('pname').textContent = isl.name;
+    document.getElementById('phook').textContent = isl.hook;
+    document.getElementById('progress').textContent = String(isl.n);
+
+    wordsEl.innerHTML = '';
+    isl.words.forEach(function(w, i){
+      var b = el('button', 'word');
+      b.type = 'button';
+      b.dataset.word = w;
+      b.setAttribute('aria-label', 'Play ' + w);
+      var num = el('span', 'wnum'); num.textContent = String(i + 1);
+      var spk = el('span', 'spk'); spk.setAttribute('aria-hidden', 'true'); spk.textContent = '🔊';
+      var txt = el('span', 'wtxt'); txt.textContent = w;
+      b.appendChild(num); b.appendChild(spk); b.appendChild(txt);
+      b.addEventListener('click', function(){
+        var wasPlayingThis = (curBtn === b && audio !== null);
+        stopAll();
+        if (!wasPlayingThis) playWord(b, w);
+      });
+      wordsEl.appendChild(b);
+    });
+    if (tabs[idx] && tabs[idx].scrollIntoView) {
+      try { tabs[idx].scrollIntoView({block: 'nearest', inline: 'center', behavior: 'smooth'}); } catch (e) {}
+    }
+  }
+
+  function playWord(btn, word){
+    var a = new Audio('audio/' + encodeURIComponent(word) + '.mp3');
+    a.preload = 'auto';
+    applyRate(a);
+    audio = a; curBtn = btn;
+    btn.classList.add('playing');
+
+    a.addEventListener('ended', function(){
+      if (audio !== a) return;
+      btn.classList.remove('playing');
+      audio = null; curBtn = null;
+      if (playAllOn) { timer = setTimeout(playAllNext, 420); }
+    });
+    a.addEventListener('error', function(){
+      if (audio !== a) return;
+      btn.classList.remove('playing');
+      audio = null; curBtn = null;
+      showToast('Could not load the audio for "' + word + '".');
+      if (playAllOn) stopAll();
+    });
+
+    var p = a.play();
+    if (p && p.catch) {
+      p.catch(function(){
+        if (audio !== a) return;
+        btn.classList.remove('playing');
+        audio = null; curBtn = null;
+        showToast('Tap the word once more to play the sound.');
+        if (playAllOn) stopAll();
+      });
+    }
+  }
+
+  function playAllNext(){
+    if (!playAllOn) return;
+    var ws = ISLANDS[cur].words;
+    if (playAllIdx >= ws.length) { stopAll(); return; }
+    var btns = wordsEl.querySelectorAll('.word');
+    var i = playAllIdx++;
+    var btn = btns[i];
+    if (btn && btn.scrollIntoView) {
+      try { btn.scrollIntoView({block: 'nearest', behavior: 'smooth'}); } catch (e) {}
+    }
+    playWord(btn, ws[i]);
+  }
+
+  function startPlayAll(){
+    stopAll();
+    playAllOn = true;
+    playAllIdx = 0;
+    playAllBtn.hidden = true;
+    stopAllBtn.hidden = false;
+    playAllNext();
+  }
+
+  function setSpeed(s){
+    slow = s;
+    document.getElementById('spdNormal').classList.toggle('on', !s);
+    document.getElementById('spdSlow').classList.toggle('on', s);
+    document.getElementById('spdNormal').setAttribute('aria-pressed', s ? 'false' : 'true');
+    document.getElementById('spdSlow').setAttribute('aria-pressed', s ? 'true' : 'false');
+    if (audio) { try { audio.playbackRate = rate(); } catch (e) {} }
+  }
+
+  document.getElementById('spdNormal').addEventListener('click', function(){ setSpeed(false); });
+  document.getElementById('spdSlow').addEventListener('click', function(){ setSpeed(true); });
+  playAllBtn.addEventListener('click', startPlayAll);
+  stopAllBtn.addEventListener('click', stopAll);
+
+  buildTabs();
+  selectIsland(0);
+})();
+</script>
+</body>
+</html>
